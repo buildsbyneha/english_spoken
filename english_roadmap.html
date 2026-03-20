@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Speaking Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.07);
+    --accent: #e8c547;
+    --accent2: #7c6bff;
+    --accent3: #47c5a8;
+    --text: #f0eefc;
+    --muted: #888;
+    --p1: #e8c547;
+    --p2: #7c6bff;
+    --p3: #47c5a8;
+    --danger: #ff6b6b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+    opacity:.4;
+  }
+
+  /* HERO */
+  .hero {
+    position:relative;
+    padding: 60px 24px 40px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-glow {
+    position:absolute;
+    top:-100px; left:50%;
+    transform:translateX(-50%);
+    width:600px; height:400px;
+    background: radial-gradient(ellipse, rgba(232,197,71,0.12) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-tag {
+    display:inline-block;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.3);
+    color: var(--accent);
+    font-family:'Syne',sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    padding:6px 16px;
+    border-radius:100px;
+    margin-bottom:20px;
+  }
+  .hero h1 {
+    font-family:'Syne',sans-serif;
+    font-size:clamp(2rem,6vw,3.8rem);
+    font-weight:800;
+    line-height:1.1;
+    letter-spacing:-1px;
+    margin-bottom:16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size:16px;
+    max-width:500px;
+    margin:0 auto 32px;
+  }
+
+  /* PROGRESS OVERVIEW */
+  .overview {
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding: 0 24px 40px;
+    position:relative;
+    z-index:1;
+  }
+  .stat-card {
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px 28px;
+    text-align:center;
+    min-width:130px;
+    flex:1;
+    max-width:160px;
+    transition: transform .2s, border-color .2s;
+  }
+  .stat-card:hover { transform:translateY(-3px); border-color: rgba(255,255,255,0.15); }
+  .stat-num {
+    font-family:'Syne',sans-serif;
+    font-size:2rem;
+    font-weight:800;
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .stat-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+
+  /* PHASE NAV */
+  .phase-nav {
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    padding: 0 24px 32px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:1;
+  }
+  .phase-btn {
+    background: var(--surface);
+    border:1px solid var(--border);
+    color: var(--muted);
+    font-family:'Syne',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    padding:10px 24px;
+    border-radius:100px;
+    cursor:pointer;
+    transition: all .2s;
+    letter-spacing:.5px;
+  }
+  .phase-btn:hover { border-color:rgba(255,255,255,0.2); color:var(--text); }
+  .phase-btn.active { color: var(--bg); }
+  .phase-btn[data-p="1"].active { background:var(--p1); border-color:var(--p1); }
+  .phase-btn[data-p="2"].active { background:var(--p2); border-color:var(--p2); }
+  .phase-btn[data-p="3"].active { background:var(--p3); border-color:var(--p3); }
+  .phase-btn[data-p="all"].active { background:var(--text); border-color:var(--text); }
+
+  /* MAIN CONTENT */
+  .main { max-width:820px; margin:0 auto; padding:0 16px 60px; position:relative; z-index:1; }
+
+  /* PHASE BLOCK */
+  .phase-block { margin-bottom:48px; }
+  .phase-header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:24px;
+    padding:24px;
+    border-radius:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .phase-header::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    opacity:.06;
+  }
+  .ph-1 { background: rgba(232,197,71,0.05); border:1px solid rgba(232,197,71,0.2); }
+  .ph-1::before { background: var(--p1); }
+  .ph-2 { background: rgba(124,107,255,0.05); border:1px solid rgba(124,107,255,0.2); }
+  .ph-2::before { background: var(--p2); }
+  .ph-3 { background: rgba(71,197,168,0.05); border:1px solid rgba(71,197,168,0.2); }
+  .ph-3::before { background: var(--p3); }
+
+  .phase-badge {
+    font-family:'Syne',sans-serif;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:5px 14px;
+    border-radius:100px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .pb-1 { background:rgba(232,197,71,0.15); color:var(--p1); }
+  .pb-2 { background:rgba(124,107,255,0.15); color:var(--p2); }
+  .pb-3 { background:rgba(71,197,168,0.15); color:var(--p3); }
+
+  .phase-info { flex:1; }
+  .phase-info h2 {
+    font-family:'Syne',sans-serif;
+    font-size:1.4rem;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .phase-info p { color:var(--muted); font-size:14px; }
+  .phase-days {
+    font-family:'Syne',sans-serif;
+    font-size:2rem;
+    font-weight:800;
+    opacity:.25;
+    flex-shrink:0;
+  }
+
+  /* SECTION CARD */
+  .section-card {
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    margin-bottom:12px;
+    overflow:hidden;
+    transition: border-color .2s;
+  }
+  .section-card:hover { border-color:rgba(255,255,255,0.12); }
+  .section-card.expanded { border-color:rgba(255,255,255,0.15); }
+
+  .section-toggle {
+    width:100%;
+    background:none;
+    border:none;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:20px 24px;
+    cursor:pointer;
+    text-align:left;
+    transition: background .15s;
+  }
+  .section-toggle:hover { background:rgba(255,255,255,0.02); }
+
+  .section-icon {
+    width:40px; height:40px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    flex-shrink:0;
+  }
+
+  .section-meta { flex:1; }
+  .section-title {
+    font-family:'Syne',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:2px;
+  }
+  .section-sub { font-size:12px; color:var(--muted); }
+  .section-timing {
+    font-family:'Syne',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    padding:4px 12px;
+    border-radius:100px;
+    background:rgba(255,255,255,0.05);
+    color:var(--muted);
+    flex-shrink:0;
+  }
+  .chevron {
+    font-size:12px;
+    color:var(--muted);
+    transition:transform .25s;
+    flex-shrink:0;
+  }
+  .section-card.expanded .chevron { transform:rotate(180deg); }
+
+  .section-body {
+    display:none;
+    padding:0 24px 24px;
+    border-top:1px solid var(--border);
+  }
+  .section-card.expanded .section-body { display:block; }
+
+  /* STEPS */
+  .steps { margin-top:20px; }
+  .step {
+    display:flex;
+    gap:16px;
+    margin-bottom:20px;
+    position:relative;
+  }
+  .step:not(:last-child)::after {
+    content:'';
+    position:absolute;
+    left:15px;
+    top:32px;
+    bottom:-20px;
+    width:1px;
+    background:var(--border);
+  }
+  .step-num {
+    width:32px; height:32px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Syne',sans-serif;
+    font-size:12px;
+    font-weight:700;
+    flex-shrink:0;
+    color:var(--muted);
+  }
+  .step-content { padding-top:6px; }
+  .step-content strong {
+    display:block;
+    font-weight:500;
+    margin-bottom:4px;
+    font-size:14px;
+    color:var(--text);
+  }
+  .step-content p { font-size:13px; color:var(--muted); line-height:1.6; }
+  .step-content code {
+    background:rgba(255,255,255,0.06);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:2px 8px;
+    font-size:12px;
+    font-family:monospace;
+    color:var(--accent);
+  }
+
+  /* DAILY SCHEDULE TABLE */
+  .schedule-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:13px; }
+  .schedule-table th {
+    text-align:left;
+    padding:10px 12px;
+    font-family:'Syne',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--muted);
+    border-bottom:1px solid var(--border);
+  }
+  .schedule-table td {
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    vertical-align:top;
+  }
+  .schedule-table tr:last-child td { border-bottom:none; }
+  .time-badge {
+    display:inline-block;
+    font-family:'Syne',sans-serif;
+    font-size:11px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .t-morning { background:rgba(232,197,71,0.12); color:var(--p1); }
+  .t-afternoon { background:rgba(124,107,255,0.12); color:var(--p2); }
+  .t-evening { background:rgba(71,197,168,0.12); color:var(--p3); }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap:8px;
+    margin-top:16px;
+  }
+  .topic-item {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition: all .15s;
+    cursor:pointer;
+    user-select:none;
+  }
+  .topic-item:hover { border-color:rgba(255,255,255,0.15); background:rgba(255,255,255,0.04); }
+  .topic-item.done { opacity:.45; }
+  .topic-item.done .topic-check { background:var(--accent3); border-color:var(--accent3); color:var(--bg); }
+  .topic-check {
+    width:20px; height:20px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    transition:all .2s;
+  }
+  .topic-day {
+    font-family:'Syne',sans-serif;
+    font-size:10px;
+    font-weight:700;
+    color:var(--muted);
+    flex-shrink:0;
+  }
+
+  /* PATTERNS TABLE */
+  .patterns { margin-top:16px; }
+  .pattern-row {
+    display:flex;
+    gap:12px;
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    font-size:13px;
+    align-items:flex-start;
+    transition:background .15s;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .pattern-row:hover { background:rgba(255,255,255,0.03); }
+  .pattern-row.practiced { opacity:.5; }
+  .pattern-label {
+    font-family:'Syne',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    background:rgba(124,107,255,0.12);
+    color:var(--p2);
+    padding:3px 10px;
+    border-radius:100px;
+    white-space:nowrap;
+    flex-shrink:0;
+    align-self:center;
+  }
+  .pattern-example { color:var(--muted); line-height:1.5; }
+  .pattern-example em { color:var(--text); font-style:normal; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-radius:12px;
+    padding:16px 20px;
+    margin-top:16px;
+    font-size:13px;
+    line-height:1.7;
+    border-left:3px solid;
+  }
+  .hb-warning { background:rgba(255,107,107,0.06); border-color:var(--danger); color:#ffb3b3; }
+  .hb-tip { background:rgba(232,197,71,0.06); border-color:var(--accent); color:#ffe9a0; }
+  .hb-key { background:rgba(71,197,168,0.06); border-color:var(--accent3); color:#a0ffe8; }
+
+  /* MILESTONES */
+  .milestone-track {
+    position:relative;
+    padding:24px 0;
+  }
+  .milestone-line {
+    position:absolute;
+    left:50%;
+    top:0; bottom:0;
+    width:2px;
+    background:var(--border);
+    transform:translateX(-50%);
+  }
+  .milestone-item {
+    display:flex;
+    gap:20px;
+    align-items:center;
+    margin-bottom:24px;
+    position:relative;
+  }
+  .milestone-item:nth-child(odd) { flex-direction:row-reverse; text-align:right; }
+  .milestone-dot {
+    width:48px; height:48px;
+    border-radius:50%;
+    border:2px solid var(--border);
+    background:var(--surface);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    flex-shrink:0;
+    position:relative;
+    z-index:1;
+    transition:all .3s;
+    cursor:pointer;
+  }
+  .milestone-dot:hover { transform:scale(1.1); }
+  .milestone-card {
+    flex:1;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 18px;
+    max-width:calc(50% - 44px);
+    transition:all .2s;
+  }
+  .milestone-card:hover { border-color:rgba(255,255,255,0.15); }
+  .milestone-day {
+    font-family:'Syne',sans-serif;
+    font-size:11px;
+    font-weight:700;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+  .milestone-title {
+    font-family:'Syne',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .milestone-desc { font-size:12px; color:var(--muted); }
+
+  /* CHECKLIST */
+  .checklist { margin-top:12px; }
+  .check-item {
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    cursor:pointer;
+    transition:opacity .15s;
+  }
+  .check-item:last-child { border-bottom:none; }
+  .check-item.checked { opacity:.5; }
+  .check-box {
+    width:20px; height:20px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    flex-shrink:0;
+    margin-top:2px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    transition:all .2s;
+    background:transparent;
+  }
+  .check-item.checked .check-box { background:var(--accent3); border-color:var(--accent3); color:var(--bg); }
+  .check-text { font-size:13px; line-height:1.6; }
+  .check-text strong { font-weight:500; display:block; margin-bottom:2px; }
+  .check-text span { color:var(--muted); font-size:12px; }
+
+  /* PROGRESS BAR */
+  .progress-section { padding:0 24px 32px; position:relative; z-index:1; }
+  .progress-label {
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:8px;
+    font-family:'Syne',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .progress-bar {
+    height:6px;
+    background:var(--surface2);
+    border-radius:100px;
+    overflow:hidden;
+  }
+  .progress-fill {
+    height:100%;
+    border-radius:100px;
+    background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3));
+    transition:width .5s ease;
+  }
+
+  /* PROMPT COPY */
+  .prompt-box {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-top:16px;
+    font-family:monospace;
+    font-size:12px;
+    color:var(--accent3);
+    line-height:1.6;
+    position:relative;
+  }
+  .copy-btn {
+    position:absolute;
+    top:12px; right:12px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:4px 12px;
+    border-radius:6px;
+    font-size:11px;
+    cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+    transition:all .15s;
+  }
+  .copy-btn:hover { background:rgba(255,255,255,0.1); color:var(--text); }
+
+  /* STICKY DAY TRACKER */
+  .day-tracker {
+    position:fixed;
+    bottom:24px; right:24px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:16px 20px;
+    z-index:100;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    min-width:180px;
+    transition:all .3s;
+  }
+  .dt-label { font-size:11px; color:var(--muted); font-family:'Syne',sans-serif; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+  .dt-day {
+    font-family:'Syne',sans-serif;
+    font-size:2.2rem;
+    font-weight:800;
+    line-height:1;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .dt-controls { display:flex; gap:8px; }
+  .dt-btn {
+    flex:1;
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:8px;
+    padding:6px;
+    cursor:pointer;
+    font-family:'Syne',sans-serif;
+    font-size:16px;
+    transition:all .15s;
+  }
+  .dt-btn:hover { background:rgba(255,255,255,0.1); }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .milestone-line { display:none; }
+    .milestone-item { flex-direction:column !important; text-align:left !important; }
+    .milestone-card { max-width:100%; }
+    .milestone-dot { align-self:flex-start; }
+    .day-tracker { bottom:16px; right:16px; }
+    .overview { gap:8px; }
+    .stat-card { min-width:100px; padding:14px 16px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlide {
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .phase-block { animation: fadeSlide .4s ease both; }
+
+  /* SECTION ICONS COLORS */
+  .si-yellow { background:rgba(232,197,71,0.12); }
+  .si-purple { background:rgba(124,107,255,0.12); }
+  .si-green { background:rgba(71,197,168,0.12); }
+  .si-red { background:rgba(255,107,107,0.12); }
+  .si-blue { background:rgba(71,168,255,0.12); }
+
+  .tag {
+    display:inline-block;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:100px;
+    font-family:'Syne',sans-serif;
+    font-weight:600;
+    margin-right:6px;
+    margin-top:4px;
+  }
+  .tag-y { background:rgba(232,197,71,0.12); color:var(--p1); }
+  .tag-p { background:rgba(124,107,255,0.12); color:var(--p2); }
+  .tag-g { background:rgba(71,197,168,0.12); color:var(--p3); }
+
+  /* HIDDEN PHASE */
+  .phase-block[data-phase] { display:block; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" style="position:relative;z-index:1;">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">60-Day Program</div>
+  <h1>Speak English<br><span>Confidently</span></h1>
+  <p>A practical, daily roadmap built specifically for Hindi speakers who understand English but can't speak it yet.</p>
+</div>
+
+<!-- STATS -->
+<div class="overview">
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--p1)">60</div>
+    <div class="stat-label">Days Total</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--p2)">3</div>
+    <div class="stat-label">Phases</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--p3)">1hr</div>
+    <div class="stat-label">Per Day</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:#ff9f47">0₹</div>
+    <div class="stat-label">Cost</div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-section">
+  <div class="progress-label">
+    <span>Your Journey</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- PHASE NAV -->
+<div class="phase-nav">
+  <button class="phase-btn active" data-p="all" onclick="filterPhase('all',this)">All Phases</button>
+  <button class="phase-btn" data-p="1" onclick="filterPhase('1',this)">🔓 Phase 1</button>
+  <button class="phase-btn" data-p="2" onclick="filterPhase('2',this)">⚡ Phase 2</button>
+  <button class="phase-btn" data-p="3" onclick="filterPhase('3',this)">🎯 Phase 3</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ===== PHASE 1 ===== -->
+  <div class="phase-block" data-phase="1">
+    <div class="phase-header ph-1">
+      <div>
+        <div class="phase-badge pb-1">Phase 1</div>
+      </div>
+      <div class="phase-info">
+        <h2>🔓 Unlock The Voice</h2>
+        <p>Break the silence habit. Zero audience pressure. Build the output reflex.</p>
+      </div>
+      <div class="phase-days">D1–10</div>
+    </div>
+
+    <!-- SECTION: Shadow Drill -->
+    <div class="section-card" id="s1">
+      <button class="section-toggle" onclick="toggle('s1')">
+        <div class="section-icon si-yellow">🎙️</div>
+        <div class="section-meta">
+          <div class="section-title">Block 1 — Shadow Drill</div>
+          <div class="section-sub">Morning • The #1 technique for your exact problem</div>
+        </div>
+        <div class="section-timing">15 min</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div class="highlight-box hb-key">
+          <strong>Why this works for you:</strong> Your brain already understands English (receptive circuit). Shadowing forces the productive circuit to activate WITHOUT the Hindi translation checkpoint. You bypass the bottleneck.
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Find your source</strong>
+              <p>YouTube → search <code>BBC 6 Minute English</code> → pick any episode. Same source every day this week.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Listen once — only listen</strong>
+              <p>Full episode. No speaking. Just let your ears absorb the rhythm and speed.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Shadow — speak every word simultaneously</strong>
+              <p>Play again. Speak OUT LOUD along with the speaker. Match their speed, rhythm, pauses exactly. Do NOT think about meaning. Train your mouth, not your brain.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <strong>Watch these 4 sounds specifically (Hindi speaker errors)</strong>
+              <p>
+                <code>W vs V</code> — "World" not "Vorld." Lips together, never teeth.<br>
+                <code>TH</code> — "The, this, that" — tongue between teeth. Not "da, dis."<br>
+                <code>Stress</code> — "comPUter" not "COMpuTER." Shadow the stress.<br>
+                <code>Rhythm</code> — English is stress-timed. Not all syllables equal.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box hb-tip" style="margin-top:12px;">
+          <strong>Phase 2 upgrade:</strong> Switch to TED Talks and formal presentations at Day 11. Search "TED Talk beginner English" or Indian speakers like Shashi Tharoor.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: Daily Monologue -->
+    <div class="section-card" id="s2">
+      <button class="section-toggle" onclick="toggle('s2')">
+        <div class="section-icon si-purple">🗣️</div>
+        <div class="section-meta">
+          <div class="section-title">Block 2 — Daily Monologue</div>
+          <div class="section-sub">Afternoon • Speaking to yourself is not embarrassing — it's training</div>
+        </div>
+        <div class="section-timing">15 min</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div class="highlight-box hb-warning">
+          <strong>The one rule:</strong> No Hindi. No stopping for more than 3 seconds. If you don't know a word, use a different word. Keep going. Fluency over accuracy at this stage.
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">Tap a topic when you complete it:</p>
+        <div class="topic-grid" id="monologue-topics">
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 1</div><div>Describe your room — every object visible</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 2</div><div>Your yesterday — hour by hour</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 3</div><div>Explain your work to someone who knows nothing</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 4</div><div>A movie or series you recently watched</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 5</div><div>Your opinion on one current news topic</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 6</div><div>How to cook something you know how to make</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 7</div><div>Describe a person you know well</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 8</div><div>A problem you're currently dealing with</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 9</div><div>Argue both sides of one thing</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 10</div><div>Free 15-min monologue — anything</div></div>
+        </div>
+        <div class="highlight-box hb-tip" style="margin-top:16px;">
+          <strong>Record yourself on Days 1, 5, and 10.</strong> Do not listen immediately. Listen at the end of each phase. The gap you hear will be the evidence you need to continue.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: AI Conversation -->
+    <div class="section-card" id="s3">
+      <button class="section-toggle" onclick="toggle('s3')">
+        <div class="section-icon si-green">🤖</div>
+        <div class="section-meta">
+          <div class="section-title">Block 3 — AI Conversation Partner</div>
+          <div class="section-sub">Evening • Zero judgment. Make every mistake here first.</div>
+        </div>
+        <div class="section-timing">30 min</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;margin-bottom:4px;">Use Claude or ChatGPT. Copy this prompt:</p>
+        <div class="prompt-box">
+          "I am practicing spoken English. Please have a conversation with me in English. Ask me questions, correct my grammar errors gently after each response, and use natural conversational English. Topic: [topic below]. Push me to give longer answers."
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">Week 1 conversation topics (do in order):</p>
+        <div class="topic-grid" id="ai-topics">
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div>Your daily routine and how you'd change it</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div>A skill you want to learn and why</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div>Your city — what to see and avoid</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div>A decision you are currently making</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div>Your opinion on social media</div></div>
+        </div>
+        <div class="highlight-box hb-key" style="margin-top:16px;">
+          <strong>Why AI before humans:</strong> Zero social judgment. You will make your worst mistakes here and fix them here — before they happen in front of a real person.
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 1 schedule -->
+    <div class="section-card" id="s4">
+      <button class="section-toggle" onclick="toggle('s4')">
+        <div class="section-icon si-blue">📅</div>
+        <div class="section-meta">
+          <div class="section-title">Phase 1 — Daily Schedule</div>
+          <div class="section-sub">Your complete day at a glance</div>
+        </div>
+        <div class="section-timing">1 hr/day</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <table class="schedule-table">
+          <tr><th>Time</th><th>Task</th><th>Duration</th><th>Output</th></tr>
+          <tr>
+            <td><span class="time-badge t-morning">Morning</span></td>
+            <td>Shadow Drill — BBC 6 Minute English</td>
+            <td>15 min</td>
+            <td>Mouth-brain coordination</td>
+          </tr>
+          <tr>
+            <td><span class="time-badge t-afternoon">Afternoon</span></td>
+            <td>Solo Monologue — topic from list</td>
+            <td>15 min</td>
+            <td>Output reflex</td>
+          </tr>
+          <tr>
+            <td><span class="time-badge t-evening">Evening</span></td>
+            <td>AI Conversation — structured topic</td>
+            <td>30 min</td>
+            <td>Grammar + vocabulary in use</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PHASE 2 ===== -->
+  <div class="phase-block" data-phase="2">
+    <div class="phase-header ph-2">
+      <div>
+        <div class="phase-badge pb-2">Phase 2</div>
+      </div>
+      <div class="phase-info">
+        <h2>⚡ Build Automaticity</h2>
+        <p>Speaking stops feeling like effort. Words form before you consciously decide.</p>
+      </div>
+      <div class="phase-days">D11–30</div>
+    </div>
+
+    <!-- Sentence Patterns -->
+    <div class="section-card" id="s5">
+      <button class="section-toggle" onclick="toggle('s5')">
+        <div class="section-icon si-yellow">🧠</div>
+        <div class="section-meta">
+          <div class="section-title">New: Sentence Pattern Drilling</div>
+          <div class="section-sub">Morning • Not grammar study — automaticity training</div>
+        </div>
+        <div class="section-timing">10 min</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div class="highlight-box hb-key">
+          <strong>How to use:</strong> Say each sentence out loud 3 times, filling it with something from YOUR actual life. Do not memorize — internalize. Tap a row when it feels automatic.
+        </div>
+        <div class="patterns" id="pattern-list">
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Belief</div>
+            <div class="pattern-example"><em>I believe that...</em> consistent practice matters more than talent.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Experience</div>
+            <div class="pattern-example"><em>In my experience...</em> preparation reduces anxiety significantly.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Problem</div>
+            <div class="pattern-example"><em>The challenge here is...</em> staying consistent after motivation drops.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Observation</div>
+            <div class="pattern-example"><em>What I've noticed is...</em> English gets easier when I stop thinking in Hindi.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Request</div>
+            <div class="pattern-example"><em>Could you help me understand...</em> this process better?</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Adding</div>
+            <div class="pattern-example"><em>I'd like to add that...</em> timing matters as much as content.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Disagree</div>
+            <div class="pattern-example"><em>That's a fair point, however...</em> there is another side to consider.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Clarify</div>
+            <div class="pattern-example"><em>Let me clarify...</em> what I meant by that.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Concern</div>
+            <div class="pattern-example"><em>My concern is...</em> that we haven't considered the deadline.</div>
+          </div>
+          <div class="pattern-row" onclick="markPracticed(this)">
+            <div class="pattern-label">Summary</div>
+            <div class="pattern-example"><em>To summarise...</em> the three key points are...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Monologue topics -->
+    <div class="section-card" id="s6">
+      <button class="section-toggle" onclick="toggle('s6')">
+        <div class="section-icon si-purple">💼</div>
+        <div class="section-meta">
+          <div class="section-title">Upgraded Monologue — Professional Topics</div>
+          <div class="section-sub">Afternoon • Now your practice mirrors real professional situations</div>
+        </div>
+        <div class="section-timing">20 min</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div class="topic-grid" id="pro-topics">
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 11</div><div>Introduce yourself professionally</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 12</div><div>A project you completed recently</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 13</div><div>A problem you solved at work/college</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 14</div><div>Opinion on AI or your industry</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 15</div><div>Job interview: "Tell me about yourself"</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 16-20</div><div>One topic from your real professional life</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Day 21-30</div><div>Role-play: meeting, presentation, client call</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real conversations -->
+    <div class="section-card" id="s7">
+      <button class="section-toggle" onclick="toggle('s7')">
+        <div class="section-icon si-red">👤</div>
+        <div class="section-meta">
+          <div class="section-title">NEW: First Real Human Conversations</div>
+          <div class="section-sub">From Day 11 — Non-negotiable. Ranked by difficulty.</div>
+        </div>
+        <div class="section-timing">Weekly</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div class="highlight-box hb-warning">
+          <strong>This is the hard part.</strong> Do not skip it. Every other technique in this plan is preparing you for real conversation. Without this, you will plateau.
+        </div>
+        <div class="checklist" style="margin-top:16px;">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <div class="check-text">
+              <strong>Level 1 — Zero-stakes (Start here, Week 2)</strong>
+              <span>Call any customer service line in English. Ask about a product, check a bill. They cannot judge you. You will never meet them.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <div class="check-text">
+              <strong>Level 2 — Online English club (Week 3)</strong>
+              <span>Join a free online English conversation club. Search "free English speaking club online." Meetup or Speeko app work well.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <div class="check-text">
+              <strong>Level 3 — Real person in your life (Week 4)</strong>
+              <span>Find one colleague, friend, or classmate. Agree: 20 minutes of English-only conversation per day. This is irreplaceable.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 schedule -->
+    <div class="section-card" id="s8">
+      <button class="section-toggle" onclick="toggle('s8')">
+        <div class="section-icon si-blue">📅</div>
+        <div class="section-meta">
+          <div class="section-title">Phase 2 — Daily Schedule</div>
+          <div class="section-sub">Upgraded from Phase 1</div>
+        </div>
+        <div class="section-timing">1.5 hr/day</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <table class="schedule-table">
+          <tr><th>Time</th><th>Task</th><th>Duration</th></tr>
+          <tr><td><span class="time-badge t-morning">Morning</span></td><td>Sentence patterns + Shadow (TED Talk)</td><td>25 min</td></tr>
+          <tr><td><span class="time-badge t-afternoon">Afternoon</span></td><td>Professional monologue — role-play scenarios</td><td>20 min</td></tr>
+          <tr><td><span class="time-badge t-evening">Evening</span></td><td>AI conversation + 1 real conversation/week</td><td>40 min</td></tr>
+          <tr><td><span class="time-badge t-morning">Weekly</span></td><td>Record and review yourself</td><td>15 min</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PHASE 3 ===== -->
+  <div class="phase-block" data-phase="3">
+    <div class="phase-header ph-3">
+      <div>
+        <div class="phase-badge pb-3">Phase 3</div>
+      </div>
+      <div class="phase-info">
+        <h2>🎯 Professional Register</h2>
+        <p>Interview, meeting, presentation, client call — any professional situation.</p>
+      </div>
+      <div class="phase-days">D31–60</div>
+    </div>
+
+    <!-- Presentation practice -->
+    <div class="section-card" id="s9">
+      <button class="section-toggle" onclick="toggle('s9')">
+        <div class="section-icon si-yellow">🎬</div>
+        <div class="section-meta">
+          <div class="section-title">Presentation Practice — Camera On</div>
+          <div class="section-sub">Morning • The camera is brutal, honest, and essential</div>
+        </div>
+        <div class="section-timing">20 min</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Build a 5-minute spoken presentation each week. Deliver to camera. Watch it back. Note: hesitations, unclear words, incomplete sentences.</p>
+        <div class="topic-grid">
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Week 1</div><div>Your career goals and how you'll achieve them</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Week 2</div><div>Explain your work to someone from a different industry</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Week 3</div><div>Persuade someone of an opinion you hold</div></div>
+          <div class="topic-item" onclick="markDone(this)"><div class="topic-check"></div><div class="topic-day">Week 4</div><div>Present a problem and a clear solution</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional vocabulary -->
+    <div class="section-card" id="s10">
+      <button class="section-toggle" onclick="toggle('s10')">
+        <div class="section-icon si-purple">📝</div>
+        <div class="section-meta">
+          <div class="section-title">Professional Phrase Arsenal</div>
+          <div class="section-sub">Use in daily AI conversations until automatic — not a list to memorize</div>
+        </div>
+        <div class="section-timing">Daily use</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div style="margin-top:12px;">
+          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:1px;">TO AGREE</p>
+          <div class="patterns">
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-g">Agree</div><div class="pattern-example"><em>"That aligns with my understanding."</em></div></div>
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-g">Agree</div><div class="pattern-example"><em>"I'd echo that view."</em></div></div>
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-g">Agree</div><div class="pattern-example"><em>"That's consistent with what I've seen."</em></div></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:14px 0 8px;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:1px;">TO DISAGREE PROFESSIONALLY</p>
+          <div class="patterns">
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label" style="background:rgba(255,107,107,0.12);color:#ff9090">Disagree</div><div class="pattern-example"><em>"I see it slightly differently."</em></div></div>
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label" style="background:rgba(255,107,107,0.12);color:#ff9090">Disagree</div><div class="pattern-example"><em>"I'd push back gently on that."</em></div></div>
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label" style="background:rgba(255,107,107,0.12);color:#ff9090">Disagree</div><div class="pattern-example"><em>"The data I've seen suggests otherwise."</em></div></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:14px 0 8px;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:1px;">TO BUY TIME</p>
+          <div class="patterns">
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-y">Time</div><div class="pattern-example"><em>"Let me think about that for a moment."</em></div></div>
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-y">Time</div><div class="pattern-example"><em>"Can I come back to that?"</em></div></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:14px 0 8px;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:1px;">TO HANDLE NOT KNOWING</p>
+          <div class="patterns">
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-p">Honest</div><div class="pattern-example"><em>"That's outside my area — I'd want to verify before giving you a number."</em></div></div>
+            <div class="pattern-row" onclick="markPracticed(this)"><div class="pattern-label tag-p">Honest</div><div class="pattern-example"><em>"I'm not certain, but my instinct is..."</em></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 schedule -->
+    <div class="section-card" id="s11">
+      <button class="section-toggle" onclick="toggle('s11')">
+        <div class="section-icon si-blue">📅</div>
+        <div class="section-meta">
+          <div class="section-title">Phase 3 — Daily Schedule</div>
+          <div class="section-sub">Full professional mode</div>
+        </div>
+        <div class="section-timing">1.5 hr/day</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <table class="schedule-table">
+          <tr><th>Time</th><th>Task</th><th>Duration</th></tr>
+          <tr><td><span class="time-badge t-morning">Morning</span></td><td>Presentation practice — camera on</td><td>20 min</td></tr>
+          <tr><td><span class="time-badge t-afternoon">Afternoon</span></td><td>Professional vocabulary in AI conversation</td><td>30 min</td></tr>
+          <tr><td><span class="time-badge t-evening">Evening</span></td><td>Real human conversation (3× per week minimum)</td><td>40 min</td></tr>
+          <tr><td><span class="time-badge t-morning">Weekly</span></td><td>Full 5-minute recorded presentation</td><td>20 min</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div class="phase-block" data-phase="all" style="margin-top:48px;" id="milestones-block">
+    <div style="text-align:center;margin-bottom:32px;">
+      <div class="hero-tag">Milestones</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;margin-top:12px;">How You'll Know It's Working</h2>
+    </div>
+    <div class="milestone-track">
+      <div class="milestone-line"></div>
+      <div class="milestone-item">
+        <div class="milestone-dot" style="border-color:var(--p1);">🎤</div>
+        <div class="milestone-card">
+          <div class="milestone-day">Day 1 — Tonight</div>
+          <div class="milestone-title">Record Your Baseline</div>
+          <div class="milestone-desc">3 minutes. Any topic. Don't delete it. This is the before photo.</div>
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot" style="border-color:var(--p1);">📈</div>
+        <div class="milestone-card">
+          <div class="milestone-day">Day 10</div>
+          <div class="milestone-title">First Proof Point</div>
+          <div class="milestone-desc">10 minutes of continuous English without stopping to search for words.</div>
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot" style="border-color:var(--p2);">🚧</div>
+        <div class="milestone-card">
+          <div class="milestone-day">Days 7–12</div>
+          <div class="milestone-title">The Danger Zone</div>
+          <div class="milestone-desc">Motivation drops. Novelty is gone. Confidence not yet arrived. Pre-schedule these days NOW.</div>
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot" style="border-color:var(--p2);">💬</div>
+        <div class="milestone-card">
+          <div class="milestone-day">Day 30</div>
+          <div class="milestone-title">Professional Conversation</div>
+          <div class="milestone-desc">20-minute professional conversation on AI or your industry. Minimal hesitation.</div>
+        </div>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot" style="border-color:var(--p3);">🏆</div>
+        <div class="milestone-card">
+          <div class="milestone-day">Day 60</div>
+          <div class="milestone-title">Full Professional Fluency</div>
+          <div class="milestone-desc">Present, disagree, persuade, ask questions in any professional context — without preparation time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- START NOW CHECKLIST -->
+  <div class="phase-block" data-phase="all">
+    <div class="phase-header" style="background:rgba(255,255,255,0.02);border:1px solid var(--border);">
+      <div class="section-icon" style="background:rgba(255,107,107,0.12);font-size:22px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🚀</div>
+      <div class="phase-info">
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;">Start Tonight — 3 Steps</h2>
+        <p>Do these before you sleep. Not tomorrow. Tonight.</p>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-text">
+            <strong>Record 3 minutes of English</strong>
+            <span>Any topic. Any quality. Do not delete. This is your Day 0 baseline. You will listen to this at Day 30 and hear the gap you closed.</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-text">
+            <strong>Schedule Days 1–14 in your calendar right now</strong>
+            <span>Block: 7am (15 min shadow), 1pm (15 min monologue), 9pm (30 min AI conversation). Tasks without a time do not happen.</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-text">
+            <strong>Open YouTube and find BBC 6 Minute English</strong>
+            <span>Your first shadow session is tomorrow morning. Find the episode tonight so there is zero friction in the morning.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADAPT TRIGGERS -->
+  <div class="phase-block" data-phase="all">
+    <div class="section-card" id="s12">
+      <button class="section-toggle" onclick="toggle('s12')">
+        <div class="section-icon si-yellow">🔁</div>
+        <div class="section-meta">
+          <div class="section-title">When to Adapt Your Plan</div>
+          <div class="section-sub">Reality will push back. Here's how to respond.</div>
+        </div>
+        <div class="section-timing">Read this</div>
+        <div class="chevron">▼</div>
+      </button>
+      <div class="section-body">
+        <div class="checklist">
+          <div class="check-item" style="cursor:default;">
+            <div class="check-box" style="background:rgba(232,197,71,0.2);border-color:var(--p1);color:var(--p1);">!</div>
+            <div class="check-text">
+              <strong>Day 10: Still freezing after 2 minutes of monologue?</strong>
+              <span>Add 5 more minutes of shadowing per day. Reduce monologue time. Your mouth-brain coordination needs more time. Not a failure — just a different pace.</span>
+            </div>
+          </div>
+          <div class="check-item" style="cursor:default;">
+            <div class="check-box" style="background:rgba(124,107,255,0.2);border-color:var(--p2);color:var(--p2);">!</div>
+            <div class="check-text">
+              <strong>Day 20: AI feels easy but humans still freeze you?</strong>
+              <span>The problem is social anxiety, not language skill. Add Toastmasters or an online English speaking club immediately. This is the fix.</span>
+            </div>
+          </div>
+          <div class="check-item" style="cursor:default;">
+            <div class="check-box" style="background:rgba(71,197,168,0.2);border-color:var(--p3);color:var(--p3);">!</div>
+            <div class="check-text">
+              <strong>Day 30: Fluent but people struggle to understand you?</strong>
+              <span>Spend Phase 3 heavily on pronunciation shadowing — specifically TH, W/V sounds, and stress patterns. Intelligibility, not vocabulary, is the gap.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DAY TRACKER -->
+<div class="day-tracker">
+  <div class="dt-label">Current Day</div>
+  <div class="dt-day" id="day-display">1</div>
+  <div class="dt-controls">
+    <button class="dt-btn" onclick="changeDay(-1)">−</button>
+    <button class="dt-btn" onclick="changeDay(1)">+</button>
+  </div>
+</div>
+
+<script>
+  let currentDay = parseInt(localStorage.getItem('eng_day') || '1');
+
+  function updateDay() {
+    document.getElementById('day-display').textContent = currentDay;
+    localStorage.setItem('eng_day', currentDay);
+    const pct = Math.min(100, Math.round((currentDay / 60) * 100));
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+  }
+
+  function changeDay(d) {
+    currentDay = Math.max(1, Math.min(60, currentDay + d));
+    updateDay();
+  }
+
+  updateDay();
+
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('expanded');
+  }
+
+  function markDone(el) {
+    el.classList.toggle('done');
+    const check = el.querySelector('.topic-check');
+    if (el.classList.contains('done')) {
+      check.textContent = '✓';
+    } else {
+      check.textContent = '';
+    }
+  }
+
+  function markPracticed(el) {
+    el.classList.toggle('practiced');
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const box = el.querySelector('.check-box');
+    box.textContent = el.classList.contains('checked') ? '✓' : '✓';
+  }
+
+  function filterPhase(p, btn) {
+    document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.phase-block').forEach(block => {
+      const phase = block.getAttribute('data-phase');
+      if (p === 'all' || phase === p || phase === 'all') {
+        block.style.display = 'block';
+      } else {
+        block.style.display = 'none';
+      }
+    });
+  }
+
+  function copyPrompt(btn) {
+    const text = btn.parentElement.textContent.replace('Copy', '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+
+  // Auto-open first card
+  document.getElementById('s1').classList.add('expanded');
+</script>
+</body>
+</html>
